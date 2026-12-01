@@ -1,1 +1,323 @@
-
+{
+  "version": "0.1.0",
+  "name": "heist_launchpad",
+  "instructions": [
+    {
+      "name": "initializeHeistCitizen",
+      "accounts": [
+        {"name": "heistCitizen", "isMut": true, "isSigner": false},
+        {"name": "user", "isMut": true, "isSigner": true},
+        {"name": "systemProgram", "isMut": false, "isSigner": false}
+      ],
+      "args": []
+    },
+    {
+      "name": "initializeCurve",
+      "accounts": [
+        {"name": "heistCitizen", "isMut": false, "isSigner": false},
+        {"name": "curveState", "isMut": true, "isSigner": false},
+        {"name": "creator", "isMut": true, "isSigner": true},
+        {"name": "mint", "isMut": true, "isSigner": true},
+        {"name": "usdcMint", "isMut": false, "isSigner": false},
+        {"name": "creatorUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "genesisFeeWallet", "isMut": true, "isSigner": false},
+        {"name": "genesisFeeUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "escrowUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "ammUsdcReserve", "isMut": true, "isSigner": false},
+        {"name": "ammTokenReserve", "isMut": true, "isSigner": false},
+        {"name": "tokenProgram", "isMut": false, "isSigner": false},
+        {"name": "token2022Program", "isMut": false, "isSigner": false},
+        {"name": "systemProgram", "isMut": false, "isSigner": false}
+      ],
+      "args": [{"name": "capUsdc", "type": "u64"}, {"name": "escrowFeeBps", "type": "u16"}, {"name": "name", "type": "string"}, {"name": "symbol", "type": "string"}, {"name": "uri", "type": "string"}]
+    },
+    {
+      "name": "initializeRoyaleCurve",
+      "accounts": [
+        {"name": "heistCitizen", "isMut": false, "isSigner": false},
+        {"name": "royaleGlobal", "isMut": true, "isSigner": false},
+        {"name": "previousCurveState", "isMut": false, "isSigner": false},
+        {"name": "curveState", "isMut": true, "isSigner": false},
+        {"name": "royaleRoom", "isMut": true, "isSigner": false},
+        {"name": "creator", "isMut": true, "isSigner": true},
+        {"name": "mint", "isMut": true, "isSigner": true},
+        {"name": "usdcMint", "isMut": false, "isSigner": false},
+        {"name": "escrowUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "ammUsdcReserve", "isMut": true, "isSigner": false},
+        {"name": "ammTokenReserve", "isMut": true, "isSigner": false},
+        {"name": "tokenProgram", "isMut": false, "isSigner": false},
+        {"name": "token2022Program", "isMut": false, "isSigner": false},
+        {"name": "systemProgram", "isMut": false, "isSigner": false}
+      ],
+      "args": []
+    },
+    {
+      "name": "registerRoyaleCompetitor",
+      "accounts": [
+        {"name": "heistCitizen", "isMut": false, "isSigner": false},
+        {"name": "curveState", "isMut": false, "isSigner": false},
+        {"name": "royaleRoom", "isMut": true, "isSigner": false},
+        {"name": "royaleCompetitor", "isMut": true, "isSigner": false},
+        {"name": "mint", "isMut": false, "isSigner": false},
+        {"name": "creator", "isMut": true, "isSigner": true},
+        {"name": "systemProgram", "isMut": false, "isSigner": false}
+      ],
+      "args": [{"name": "name", "type": "string"}, {"name": "ticker", "type": "string"}, {"name": "metadataUri", "type": "string"}]
+    },
+    {
+      "name": "finalizeRoyaleWinnerMetadata",
+      "accounts": [
+        {"name": "curveState", "isMut": false, "isSigner": false},
+        {"name": "royaleRoom", "isMut": true, "isSigner": false},
+        {"name": "winningCompetitor", "isMut": false, "isSigner": false},
+        {"name": "mint", "isMut": true, "isSigner": false},
+        {"name": "token2022Program", "isMut": false, "isSigner": false}
+      ],
+      "args": []
+    },
+    {
+      "name": "buyTokensAllInclusive",
+      "accounts": [
+        {"name": "heistCitizen", "isMut": false, "isSigner": false},
+        {"name": "curveState", "isMut": true, "isSigner": false},
+        {"name": "user", "isMut": true, "isSigner": true},
+        {"name": "userSbkLedger", "isMut": true, "isSigner": false},
+        {"name": "mint", "isMut": true, "isSigner": false},
+        {"name": "extraAccountMetaList", "isMut": false, "isSigner": false},
+        {"name": "userTokenAccount", "isMut": true, "isSigner": false},
+        {"name": "usdcMint", "isMut": false, "isSigner": false},
+        {"name": "userUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "escrowUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "ammUsdcReserve", "isMut": true, "isSigner": false},
+        {"name": "ammTokenReserve", "isMut": true, "isSigner": false},
+        {"name": "genesisFeeWallet", "isMut": true, "isSigner": false},
+        {"name": "genesisFeeUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "tokenProgram", "isMut": false, "isSigner": false},
+        {"name": "token2022Program", "isMut": false, "isSigner": false},
+        {"name": "systemProgram", "isMut": false, "isSigner": false}
+      ],
+      "args": [{"name": "usdcIn", "type": "u64"}]
+    },
+    {
+      "name": "buyRoyaleTokens",
+      "accounts": [
+        {"name": "heistCitizen", "isMut": false, "isSigner": false},
+        {"name": "curveState", "isMut": true, "isSigner": false},
+        {"name": "royaleRoom", "isMut": true, "isSigner": false},
+        {"name": "royaleCompetitor", "isMut": true, "isSigner": false},
+        {"name": "royaleBacker", "isMut": true, "isSigner": false},
+        {"name": "user", "isMut": true, "isSigner": true},
+        {"name": "userSbkLedger", "isMut": true, "isSigner": false},
+        {"name": "mint", "isMut": true, "isSigner": false},
+        {"name": "extraAccountMetaList", "isMut": false, "isSigner": false},
+        {"name": "userTokenAccount", "isMut": true, "isSigner": false},
+        {"name": "usdcMint", "isMut": false, "isSigner": false},
+        {"name": "userUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "escrowUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "ammUsdcReserve", "isMut": true, "isSigner": false},
+        {"name": "ammTokenReserve", "isMut": true, "isSigner": false},
+        {"name": "genesisFeeWallet", "isMut": true, "isSigner": false},
+        {"name": "genesisFeeUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "tokenProgram", "isMut": false, "isSigner": false},
+        {"name": "token2022Program", "isMut": false, "isSigner": false},
+        {"name": "systemProgram", "isMut": false, "isSigner": false}
+      ],
+      "args": [{"name": "usdcIn", "type": "u64"}, {"name": "competitorId", "type": "u32"}]
+    },
+    {
+      "name": "overthrowRoyaleSlot",
+      "accounts": [
+        {"name": "heistCitizen", "isMut": false, "isSigner": false},
+        {"name": "curveState", "isMut": true, "isSigner": false},
+        {"name": "royaleRoom", "isMut": true, "isSigner": false},
+        {"name": "challengerCompetitor", "isMut": true, "isSigner": false},
+        {"name": "targetCompetitor", "isMut": true, "isSigner": false},
+        {"name": "royaleBacker", "isMut": true, "isSigner": false},
+        {"name": "user", "isMut": true, "isSigner": true},
+        {"name": "userSbkLedger", "isMut": true, "isSigner": false},
+        {"name": "mint", "isMut": true, "isSigner": false},
+        {"name": "extraAccountMetaList", "isMut": false, "isSigner": false},
+        {"name": "userTokenAccount", "isMut": true, "isSigner": false},
+        {"name": "usdcMint", "isMut": false, "isSigner": false},
+        {"name": "userUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "escrowUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "ammUsdcReserve", "isMut": true, "isSigner": false},
+        {"name": "ammTokenReserve", "isMut": true, "isSigner": false},
+        {"name": "genesisFeeWallet", "isMut": true, "isSigner": false},
+        {"name": "genesisFeeUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "tokenProgram", "isMut": false, "isSigner": false},
+        {"name": "token2022Program", "isMut": false, "isSigner": false},
+        {"name": "systemProgram", "isMut": false, "isSigner": false}
+      ],
+      "args": [{"name": "usdcIn", "type": "u64"}, {"name": "challengerId", "type": "u32"}, {"name": "targetId", "type": "u32"}]
+    },
+    {
+      "name": "sellTokensCurve",
+      "accounts": [
+        {"name": "heistCitizen", "isMut": false, "isSigner": false},
+        {"name": "curveState", "isMut": true, "isSigner": false},
+        {"name": "user", "isMut": true, "isSigner": true},
+        {"name": "userSbkLedger", "isMut": true, "isSigner": false},
+        {"name": "mint", "isMut": true, "isSigner": false},
+        {"name": "userTokenAccount", "isMut": true, "isSigner": false},
+        {"name": "usdcMint", "isMut": false, "isSigner": false},
+        {"name": "userUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "escrowUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "genesisFeeWallet", "isMut": true, "isSigner": false},
+        {"name": "genesisFeeUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "tokenProgram", "isMut": false, "isSigner": false},
+        {"name": "token2022Program", "isMut": false, "isSigner": false}
+      ],
+      "args": [{"name": "tokenAmount", "type": "u64"}]
+    },
+    {
+      "name": "sellRoyaleTokensCurve",
+      "accounts": [
+        {"name": "heistCitizen", "isMut": false, "isSigner": false},
+        {"name": "curveState", "isMut": true, "isSigner": false},
+        {"name": "royaleRoom", "isMut": true, "isSigner": false},
+        {"name": "royaleCompetitor", "isMut": true, "isSigner": false},
+        {"name": "royaleBacker", "isMut": true, "isSigner": false},
+        {"name": "user", "isMut": true, "isSigner": true},
+        {"name": "userSbkLedger", "isMut": true, "isSigner": false},
+        {"name": "mint", "isMut": true, "isSigner": false},
+        {"name": "userTokenAccount", "isMut": true, "isSigner": false},
+        {"name": "usdcMint", "isMut": false, "isSigner": false},
+        {"name": "userUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "escrowUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "genesisFeeWallet", "isMut": true, "isSigner": false},
+        {"name": "genesisFeeUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "tokenProgram", "isMut": false, "isSigner": false},
+        {"name": "token2022Program", "isMut": false, "isSigner": false}
+      ],
+      "args": [{"name": "tokenAmount", "type": "u64"}, {"name": "competitorId", "type": "u32"}]
+    },
+    {
+      "name": "swapInternalAmm",
+      "accounts": [
+        {"name": "heistCitizen", "isMut": false, "isSigner": false},
+        {"name": "curveState", "isMut": true, "isSigner": false},
+        {"name": "poolReaperState", "isMut": true, "isSigner": false},
+        {"name": "trader", "isMut": true, "isSigner": true},
+        {"name": "userSbkLedger", "isMut": true, "isSigner": false},
+        {"name": "usdcMint", "isMut": false, "isSigner": false},
+        {"name": "tokenMint", "isMut": true, "isSigner": false},
+        {"name": "escrowUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "ammUsdcReserve", "isMut": true, "isSigner": false},
+        {"name": "ammTokenReserve", "isMut": true, "isSigner": false},
+        {"name": "traderSourceAccount", "isMut": true, "isSigner": false},
+        {"name": "traderDestinationAccount", "isMut": true, "isSigner": false},
+        {"name": "genesisFeeWallet", "isMut": true, "isSigner": false},
+        {"name": "genesisFeeUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "tokenProgram", "isMut": false, "isSigner": false},
+        {"name": "token2022Program", "isMut": false, "isSigner": false},
+        {"name": "systemProgram", "isMut": false, "isSigner": false}
+      ],
+      "args": [{"name": "amountIn", "type": "u64"}, {"name": "minAmountOut", "type": "u64"}, {"name": "isBuy", "type": "bool"}]
+    },
+    {
+      "name": "claimEscrowRebate",
+      "accounts": [
+        {"name": "heistCitizen", "isMut": false, "isSigner": false},
+        {"name": "curveState", "isMut": true, "isSigner": false},
+        {"name": "user", "isMut": true, "isSigner": true},
+        {"name": "userSbkLedger", "isMut": true, "isSigner": false},
+        {"name": "usdcMint", "isMut": false, "isSigner": false},
+        {"name": "tokenMint", "isMut": true, "isSigner": false},
+        {"name": "escrowUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "userUsdcWallet", "isMut": true, "isSigner": false},
+        {"name": "tokenProgram", "isMut": false, "isSigner": false},
+        {"name": "token2022Program", "isMut": false, "isSigner": false}
+      ],
+      "args": []
+    },
+    {
+      "name": "reapAbandonedPool",
+      "accounts": [
+        {"name": "cranker", "isMut": true, "isSigner": true},
+        {"name": "curveState", "isMut": true, "isSigner": false},
+        {"name": "poolReaperState", "isMut": true, "isSigner": false},
+        {"name": "usdcMint", "isMut": false, "isSigner": false},
+        {"name": "tokenMint", "isMut": true, "isSigner": false},
+        {"name": "escrowUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "ammUsdcReserve", "isMut": true, "isSigner": false},
+        {"name": "ammTokenReserve", "isMut": false, "isSigner": false},
+        {"name": "genesisFeeWallet", "isMut": true, "isSigner": false},
+        {"name": "genesisFeeUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "tokenProgram", "isMut": false, "isSigner": false},
+        {"name": "token2022Program", "isMut": false, "isSigner": false},
+        {"name": "systemProgram", "isMut": false, "isSigner": false}
+      ],
+      "args": []
+    },
+    {
+      "name": "redeemReapedDust",
+      "accounts": [
+        {"name": "user", "isMut": true, "isSigner": true},
+        {"name": "curveState", "isMut": false, "isSigner": false},
+        {"name": "poolReaperState", "isMut": true, "isSigner": false},
+        {"name": "usdcMint", "isMut": false, "isSigner": false},
+        {"name": "tokenMint", "isMut": true, "isSigner": false},
+        {"name": "ammUsdcReserve", "isMut": true, "isSigner": false},
+        {"name": "userTokenAccount", "isMut": true, "isSigner": false},
+        {"name": "userUsdcAccount", "isMut": true, "isSigner": false},
+        {"name": "tokenProgram", "isMut": false, "isSigner": false},
+        {"name": "token2022Program", "isMut": false, "isSigner": false}
+      ],
+      "args": [{"name": "tokenAmount", "type": "u64"}]
+    }
+  ],
+  "accounts": [
+    {"name": "HeistCitizen", "type": {"kind": "struct", "fields": [{"name": "owner", "type": "publicKey"}, {"name": "timestamp", "type": "i64"}]}},
+    {"name": "SoulboundKeyLedger", "type": {"kind": "struct", "fields": [{"name": "owner", "type": "publicKey"}, {"name": "originalBuyAmount", "type": "u64"}, {"name": "currentSbkShares", "type": "u64"}]}},
+    {"name": "CurveState", "type": {"kind": "struct", "fields": [{"name": "creator", "type": "publicKey"}, {"name": "mint", "type": "publicKey"}, {"name": "usdcCap", "type": "u64"}, {"name": "escrowFeeBps", "type": "u16"}, {"name": "totalUsdcRaised", "type": "u64"}, {"name": "graduated", "type": "bool"}, {"name": "escrowUnlocked", "type": "bool"}, {"name": "totalSbksIssued", "type": "u64"}, {"name": "totalSbksBurned", "type": "u64"}, {"name": "graduationTimestamp", "type": "i64"}, {"name": "triggerTimestamp", "type": "i64"}, {"name": "totalSbksClaimed", "type": "u64"}]}},
+    {"name": "PoolReaperState", "type": {"kind": "struct", "fields": [{"name": "mint", "type": "publicKey"}, {"name": "lastActivityTimestamp", "type": "i64"}, {"name": "dustTokensRemaining", "type": "u64"}, {"name": "dustUsdcEscrowed", "type": "u64"}, {"name": "isReaped", "type": "bool"}]}},
+    {"name": "RoyaleGlobalState", "type": {"kind": "struct", "fields": [{"name": "currentRoomIndex", "type": "u32"}, {"name": "activeCurveState", "type": "publicKey"}, {"name": "activeMint", "type": "publicKey"}, {"name": "initialized", "type": "bool"}]}},
+    {"name": "RoyaleRoom", "type": {"kind": "struct", "fields": [{"name": "curveState", "type": "publicKey"}, {"name": "mint", "type": "publicKey"}, {"name": "totalCompetitors", "type": "u32"}, {"name": "leadingCompetitorId", "type": "u32"}, {"name": "leadingUsdc", "type": "u64"}, {"name": "winningCompetitorId", "type": "u32"}, {"name": "isGraduated", "type": "bool"}, {"name": "metadataLocked", "type": "bool"}, {"name": "occupiedSlots", "type": "u8"}, {"name": "slotCompetitorIds", "type": {"array": ["u32", 12]}}, {"name": "slotUsdc", "type": {"array": ["u64", 12]}}]}},
+    {"name": "RoyaleCompetitor", "type": {"kind": "struct", "fields": [{"name": "curveState", "type": "publicKey"}, {"name": "competitorId", "type": "u32"}, {"name": "creator", "type": "publicKey"}, {"name": "usdcContributed", "type": "u64"}, {"name": "uniqueUsers", "type": "u32"}, {"name": "slotIndex", "type": "u8"}, {"name": "name", "type": "string"}, {"name": "ticker", "type": "string"}, {"name": "metadataUri", "type": "string"}]}},
+    {"name": "RoyaleBacker", "type": {"kind": "struct", "fields": [{"name": "user", "type": "publicKey"}, {"name": "competitorId", "type": "u32"}, {"name": "usdcContributed", "type": "u64"}, {"name": "tokensBacked", "type": "u64"}, {"name": "slotIndex", "type": "u8"}, {"name": "initialized", "type": "bool"}]}}
+  ],
+  "events": [
+    {"name": "SwapEvent", "fields": [{"name": "mint", "type": "publicKey", "index": false}, {"name": "trader", "type": "publicKey", "index": false}, {"name": "amountIn", "type": "u64", "index": false}, {"name": "amountOut", "type": "u64", "index": false}, {"name": "isBuy", "type": "bool", "index": false}, {"name": "feeCollected", "type": "u64", "index": false}, {"name": "usdcReserve", "type": "u64", "index": false}, {"name": "realUsdcReserve", "type": "u64", "index": false}, {"name": "tokenReserve", "type": "u64", "index": false}, {"name": "timestamp", "type": "i64", "index": false}]},
+    {"name": "RoyaleVoteEvent", "fields": [{"name": "mint", "type": "publicKey", "index": false}, {"name": "voter", "type": "publicKey", "index": false}, {"name": "competitorId", "type": "u32", "index": false}, {"name": "usdcIn", "type": "u64", "index": false}, {"name": "competitorTotalUsdc", "type": "u64", "index": false}, {"name": "competitorUniqueUsers", "type": "u32", "index": false}, {"name": "globalUsdcRaised", "type": "u64", "index": false}, {"name": "leadingCompetitorId", "type": "u32", "index": false}, {"name": "timestamp", "type": "i64", "index": false}]},
+    {"name": "RoyaleOverthrowEvent", "fields": [{"name": "mint", "type": "publicKey", "index": false}, {"name": "challengerId", "type": "u32", "index": false}, {"name": "dethronedId", "type": "u32", "index": false}, {"name": "assimilatedUsdc", "type": "u64", "index": false}, {"name": "newChallengerTotalUsdc", "type": "u64", "index": false}, {"name": "leadingCompetitorId", "type": "u32", "index": false}, {"name": "timestamp", "type": "i64", "index": false}]},
+    {"name": "PoolReapedEvent", "fields": [{"name": "mint", "type": "publicKey", "index": false}, {"name": "reapedUsdcToBurn", "type": "u64", "index": false}, {"name": "dustUsdcReserved", "type": "u64", "index": false}, {"name": "dustTokensRemaining", "type": "u64", "index": false}, {"name": "timestamp", "type": "i64", "index": false}]}
+  ],
+  "errors": [
+    {"code": 6000, "name": "CurveAlreadyGraduated", "msg": "This curve has already graduated to the AMM."},
+    {"code": 6001, "name": "NotGraduatedYet", "msg": "Curve has not graduated to the AMM yet."},
+    {"code": 6002, "name": "InsufficientSharesToSell", "msg": "Insufficient escrow shares available to forfeit/sell."},
+    {"code": 6003, "name": "NoSharesRemaining", "msg": "You have 0 SBK shares remaining."},
+    {"code": 6004, "name": "EscrowStillLocked", "msg": "2W Trigger has not matured yet."},
+    {"code": 6005, "name": "SlippageExceeded", "msg": "Slippage limit exceeded on internal AMM swap."},
+    {"code": 6006, "name": "CapExceeded", "msg": "Purchase exceeds the remaining curve capacity."},
+    {"code": 6007, "name": "Unauthorized", "msg": "Unauthorized account signature or ownership."},
+    {"code": 6008, "name": "TransfersLockedDuringRetention", "msg": "Transfers are locked until the 2W Trigger matures."},
+    {"code": 6009, "name": "TradeTooSmall", "msg": "Trade amount is below the protocol minimum."},
+    {"code": 6010, "name": "InvalidCurveParams", "msg": "Invalid curve cap ($5k-$20k) or VR boost basis points (0%-15%)."},
+    {"code": 6011, "name": "MathOverflow", "msg": "Arithmetic overflow in curve calculation."},
+    {"code": 6012, "name": "UseRoyaleInstruction", "msg": "This curve is a Meme Royale room. Use Royale instructions."},
+    {"code": 6013, "name": "NotRoyaleCurve", "msg": "This curve is a Solo Heist curve, not a Meme Royale room."},
+    {"code": 6014, "name": "InvalidMetadata", "msg": "Invalid token name (2-32B), ticker (1-10B A-Z0-9), or metadata URI (<=128B)."},
+    {"code": 6015, "name": "ReservedTicker", "msg": "Ticker is reserved by protocol or canonical assets."},
+    {"code": 6016, "name": "InsufficientOverthrowBid", "msg": "Overthrow bid must exceed the target slot's live USDC by more than 10%."},
+    {"code": 6017, "name": "InvalidOverthrowTarget", "msg": "Invalid target or challenger slot for overthrow."},
+    {"code": 6018, "name": "ArenaFullMustOverthrow", "msg": "All 12 Meme Royale slots are occupied; use overthrow_royale_slot."},
+    {"code": 6019, "name": "RoyaleEntryBelowMinimum", "msg": "Initial Meme Royale slot claim or overthrow requires at least $5.00 USDC."},
+    {"code": 6020, "name": "ActiveRoyaleRoomStillOpen", "msg": "An active Meme Royale room is still open; graduate it before spawning the next room."},
+    {"code": 6021, "name": "HookMetaNotInitialized", "msg": "Transfer Hook ExtraAccountMetaList must be initialized before buying."},
+    {"code": 6022, "name": "InvalidTokenAccountMint", "msg": "Token account mint does not match expected USDC or Curve mint."},
+    {"code": 6023, "name": "MetadataAlreadyLocked", "msg": "Winning Royale metadata has already been locked."},
+    {"code": 6024, "name": "PoolAlreadyReaped", "msg": "This abandoned pool has already been reaped; use redeem_reaped_dust."},
+    {"code": 6025, "name": "PoolStillActive", "msg": "Pool must be inactive for 7 days post-2W before reaping."},
+    {"code": 6026, "name": "PoolStillHasActiveHolders", "msg": "Circulating supply outside the AMM exceeds the 0.50% Reaper dust threshold."},
+    {"code": 6027, "name": "PoolNotReaped", "msg": "Pool has not been reaped yet."},
+    {"code": 6028, "name": "BurnEngineCooldownActive", "msg": "Burn Engine 60-second crank cooldown is still active."},
+    {"code": 6029, "name": "InvalidGenesisProgram", "msg": "Invalid $HEIST Genesis program or state PDA."},
+    {"code": 6030, "name": "InsufficientRealLiquidity", "msg": "Insufficient real USDC backing reserve for swap withdrawal."},
+    {"code": 6031, "name": "OpenSlotsAvailable", "msg": "Open Arena slots are still available; use buy_royale_tokens unless #1 is Crown-Locked."},
+    {"code": 6032, "name": "OverCapBuyoutMustTargetLeader", "msg": "Buyouts exceeding the $27,500 room cap must target the #1 leading slot."},
+    {"code": 6033, "name": "GraduatingBuyoutMustTakeLead", "msg": "A buyout that reaches room graduation must take the #1 overall lead."}
+  ],
+  "metadata": {"address": "21UoXxy9R5im8jZUuC1qjWrnV6pt7TmYBmggBA2Mq7bu"}
+}
